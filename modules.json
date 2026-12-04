@@ -152,7 +152,7 @@
                     },
                     "pretextsnapshot": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "0189bd5094fe011d4261c5ceaf6c64cdab9d1270",
                         "installed_by": ["pairs_create_contact_maps"]
                     },
                     "purgedups/calcuts": {

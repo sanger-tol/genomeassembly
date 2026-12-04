@@ -77,7 +77,7 @@
                     "samtools": 1.23
                 },
                 "PRETEXTSNAPSHOT": {
-                    "PretextSnapshot": "0.0.7"
+                    "PretextSnapshot": "0.2.0"
                 },
                 "RAGTAG_SCAFFOLD": {
                     "ragtag": "2.1.0"
@@ -730,10 +730,10 @@
                 "asm_hap2_scaffolds_final.agp:md5,ea77cd56de2e106c8c4456953dc93ca5"
             ]
         ],
-        "timestamp": "2026-11-06T14:53:54.678732573",
+        "timestamp": "2026-12-03T13:42:56.522380814",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.7"
         }
     }
 }

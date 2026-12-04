@@ -85,7 +85,7 @@
                     "samtools": 1.23
                 },
                 "PRETEXTSNAPSHOT": {
-                    "PretextSnapshot": "0.0.7"
+                    "PretextSnapshot": "0.2.0"
                 },
                 "PURGEDUPS_CALCUTS": {
                     "purge_dups": "1.2.6"
@@ -476,10 +476,10 @@
                 "asm_hap2_scaffolds_final.agp:md5,e54162eefe3becad1a827fb4697c2124"
             ]
         ],
-        "timestamp": "2026-11-06T12:20:35.982444779",
+        "timestamp": "2026-12-03T14:01:48.510550572",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.4"
+            "nextflow": "26.10.7"
         }
     }
 }
