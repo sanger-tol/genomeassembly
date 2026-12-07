@@ -22,6 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 | Module          | Tool            | Old version | New version |
 | --------------- | --------------- | ----------- | ----------- |
 | pretextmap      | PretextMap      | 0.2.4       | 1.1.0       |
+| pretextmap      | samtools        | 1.23        | 1.25        |
 | pretextsnapshot | PretextSnapshot | 0.0.7       | 0.2.0       |
 | syncon/build    | syncon          | -           | 1.0         |
 | syncon/decon    | syncon          | -           | 1.0         |
