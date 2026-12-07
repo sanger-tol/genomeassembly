@@ -147,7 +147,7 @@
                     },
                     "pretextmap": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "080a517a914c54c32d210adab4e21471b0305079",
                         "installed_by": ["pairs_create_contact_maps"]
                     },
                     "pretextsnapshot": {
