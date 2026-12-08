@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/sanger-tol/genomeassembly/master/nextflow_schema.json",
     "title": "sanger-tol/genomeassembly pipeline parameters",
-    "description": "A bioinformatics best-practice analysis pipeline for genome assembly from PacBio CCS and HiC reads",
+    "description": "A Nextflow pipeline for the production of genome assemblies from long reads and Hi-C data for the Tree of Life project.",
     "type": "object",
     "$defs": {
         "input_output_options": {
