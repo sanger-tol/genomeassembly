@@ -87,8 +87,8 @@
                     "minimap2": "2.30-r1287"
                 },
                 "PRETEXTMAP": {
-                    "PretextMap": "0.2.4",
-                    "samtools": 1.23
+                    "PretextMap": "1.1.0",
+                    "samtools": 1.25
                 },
                 "PRETEXTSNAPSHOT": {
                     "PretextSnapshot": "0.2.0"
@@ -1152,7 +1152,7 @@
                 "asm_hap2_scaffolds_final.agp:md5,a328ad3083f2ff7e947195bb0b2cac86"
             ]
         ],
-        "timestamp": "2026-12-03T13:54:49.86000758",
+        "timestamp": "2026-12-07T11:03:56.167632026",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

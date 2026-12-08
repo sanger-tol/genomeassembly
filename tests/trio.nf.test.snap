@@ -74,8 +74,8 @@
                     "mitohifi": "3.2.3"
                 },
                 "PRETEXTMAP": {
-                    "PretextMap": "0.2.4",
-                    "samtools": 1.23
+                    "PretextMap": "1.1.0",
+                    "samtools": 1.25
                 },
                 "PRETEXTSNAPSHOT": {
                     "PretextSnapshot": "0.2.0"
@@ -426,7 +426,7 @@
                 "asm_hap2_scaffolds_final.agp:md5,ff4dfc15b164603e6916f7375d9b5b72"
             ]
         ],
-        "timestamp": "2026-12-03T14:08:50.413090216",
+        "timestamp": "2026-12-07T11:13:20.640147042",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

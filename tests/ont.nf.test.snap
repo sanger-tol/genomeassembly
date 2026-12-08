@@ -73,8 +73,8 @@
                     "oatk": 1.0
                 },
                 "PRETEXTMAP": {
-                    "PretextMap": "0.2.4",
-                    "samtools": 1.23
+                    "PretextMap": "1.1.0",
+                    "samtools": 1.25
                 },
                 "PRETEXTSNAPSHOT": {
                     "PretextSnapshot": "0.2.0"
@@ -730,7 +730,7 @@
                 "asm_hap2_scaffolds_final.agp:md5,ea77cd56de2e106c8c4456953dc93ca5"
             ]
         ],
-        "timestamp": "2026-12-03T13:42:56.522380814",
+        "timestamp": "2026-12-07T10:56:57.166754591",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"
