@@ -188,7 +188,7 @@ output {
         path { spec ->
             spec.output.statistics.stats >> ["${spec.name}", "${specToAssemblyDir(spec)}/"].join("/")
             spec.output.statistics.merqury >> ["${spec.name}", "${specToAssemblyDir(spec)}", "merqury.${getPlatformShortName(spec.data.long_read.platform)}/"].join("/")
-            spec.output.statistics.busco >> ["${spec.name}", "${specToAssemblyDir(spec)}", "busco.${params.busco_lineage}/"].join("/")
+            spec.output.statistics.busco >> ["${spec.name}", "${specToAssemblyDir(spec)}", "busco.${spec.params.busco_lineage}/"].join("/")
         }
     }
     oatk {
