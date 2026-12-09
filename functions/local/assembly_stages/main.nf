@@ -300,7 +300,7 @@ def stageNuclearSpec(spec, dataList, haptabList) {
                 "maternal",
                 "paternal",
             ],
-            params: ["assemblies"],
+            params: ["assemblies", "busco_lineage"],
             enabled: spec.assemblies,
             depends: null,
             extraParams: null,
@@ -308,7 +308,7 @@ def stageNuclearSpec(spec, dataList, haptabList) {
         ],
         hifiasm_base: [
             data: ["long_read"],
-            params: ["hifiasm_bin_arguments", "coverage"],
+            params: ["hifiasm_bin_arguments", "coverage", "hifiasm_arguments", "busco_lineage"],
             enabled: !spec.assemblies,
             depends: null,
             extraParams: null,

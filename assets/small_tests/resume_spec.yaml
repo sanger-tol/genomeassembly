@@ -7,6 +7,7 @@
   purge: true
   polish: false
   scaffold: true
+  busco_lineage: eukarya_odb12
   find_mito: true
   find_plastid: false
   mitohifi_mito_reference_fa: https://tolit.cog.sanger.ac.uk/test-data/resources/genomeassembly/mitohifi/PQ668616.1.subset.fasta
