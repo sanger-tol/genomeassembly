@@ -100,7 +100,7 @@ These options can be used if the `assembly_type` field is set to "nuclear".
 | `polishing_dataset`             | -          | Sample identifier from which to find 10X reads for polishing. Must have an `illumina_10x` platform entry.                                 |
 | `maternal_dataset`              | -          | Sample identifier from which to find maternal reads for trio assembly.                                                                    |
 | `maternal_platform`             | -          | Platform for maternal reads: `illumina`, `illumina_10x`, `pacbio_hifi`, or `oxford_nanopore`.                                             |
-| `paternal_dataset`              | -          | Sample identifier from which to find maternal reads for trio assembly.                                                                    |
+| `paternal_dataset`              | -          | Sample identifier from which to find paternal reads for trio assembly.                                                                    |
 | `paternal_platform`             | -          | Platform for paternal reads: `illumina`, `illumina_10x`, `pacbio_hifi`, or `oxford_nanopore`.                                             |
 | `long_read_1n_coverage`         | -          | Haploid/1n coverage of the target genome in the long read dataset.                                                                        |
 | `phased_assembly`               | `false`    | Produce a phased Hifiasm assembly with Hi-C data. Requires `hic_dataset`.                                                                 |
