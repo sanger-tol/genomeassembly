@@ -219,7 +219,7 @@ This stage assembles the raw input data to produce a draft genome assembly using
 
 Other types of Hifiasm assembly can also be produced - if Hi-C data is provided and `phased_asssembly` is set to true, Hifiasm will run in Hi-C phasing mode, producing two Hi-C phased haplotype assemblies. If parental data is provided and `trio_assembly` is set to true, Hifiasm will run in trio-binning mode, producing two parental haplotype assemblies.
 
-Common hifiasm options for tuning the output assembly include `--hom-cov`, which sets the homozygous coverage (Hifiasm sometimes mis-estimates this), and `-s`, which sets the purging similarity threshold - lowering this can be useful in cases of very high heterozygosity. For a full lsit of options see the [Hifiasm parameter reference](https://hifiasm.readthedocs.io/en/latest/parameter-reference.html).
+Common hifiasm options for tuning the output assembly include `--hom-cov`, which sets the homozygous coverage (Hifiasm sometimes mis-estimates this), and `-s`, which sets the purging similarity threshold - lowering this can be useful in cases of very high heterozygosity. For a full list of options see the [Hifiasm parameter reference](https://hifiasm.readthedocs.io/en/latest/parameter-reference.html).
 
 This stage is skipped when providing pre-computed assemblies.
 
@@ -227,13 +227,13 @@ This stage is skipped when providing pre-computed assemblies.
 
 This stage removes low-coverage contigs from the assembly using [syncon](https://github.com/c-zhou/syncon). Set a coverage threshold with `syncon_cutoff` - any contig in an assembly with an average syncmer-estimated coverage lower than this threshsold will be removed from the assembly.
 
-Note that this decontamination step is not a substitute for full taxonomy-based decontamination post-assembly. In cases where there is a low-coverage contaminant, this can strongly inflate the number of contigs, causing downstream steps - particularly Hi-C scaffolding - to choke and produce poor results. For optimum results, choose a cutoff carefully after examining a draft assembly and its kmer plots, such as those from MerquryFK. This method can be quite aggressive if improperly tuned and will remove ttarget contigs from the assembly.
+Note that this decontamination step is not a substitute for full taxonomy-based decontamination post-assembly. In cases where there is a low-coverage contaminant, this can strongly inflate the number of contigs, causing downstream steps - particularly Hi-C scaffolding - to choke and produce poor results. For optimum results, choose a cutoff carefully after examining a draft assembly and its kmer plots, such as those from MerquryFK. This method can be quite aggressive if improperly tuned and will remove target contigs from the assembly as happily as it will remove contaminants.
 
 ### Purging
 
-This stage purges retained haplotigs from a genome assembly using [purge_dups](https://github.com/dfguan/purge_dups). using assembly self-alignment and per-base coverage as evidence. It is most useful when running on a primary/alt assembly, though there are cases where it can improve the quality of Hi-C phased assemblies too. It should be enabled in cases where retained haplotypic duplication is evident in regions of the kmer spectra that should be single-copy.
+This stage purges retained haplotigs from a genome assembly using [purge_dups](https://github.com/dfguan/purge_dups) using assembly self-alignment and per-base coverage as evidence. It is most useful when running on a primary/alt assembly, though there are cases where it can improve the quality of Hi-C phased assemblies too. It should be enabled in cases where retained haplotypic duplication is evident in regions of the kmer spectra that should be single-copy.
 
-The purging stage can be tuned via two arguments: firstly, the cutoffs for low, mid, and high coverage can be set with `purging_cutoffs`. If not provided, these will be automatically calculated from the coverage of the assembly. Secondly, the `purge_middle` option can be set to true to purge haplotigs from within contigs, rather than just at the ends.
+The purging stage can be tuned via two arguments: firstly, the cutoffs for low, mid, and high coverage can be set with `purging_cutoffs`. If not provided, these will be automatically calculated from the coverage of the assembly. Secondly, the `purge_middle` option can be set to true to purge haplotigs from within contigs, rather than just at the ends. This option is more aggressive and can lead to overpurging of the assembly.
 
 See the [purge_dups](https://github.com/dfguan/purge_dups) documentation for more details on tuning these arguments.
 
@@ -241,7 +241,7 @@ The efficacy of the purging stage can be judged by reviewing the pre- and post- 
 
 ### Polishing
 
-This stage polishes a genome assembly using Illumina 10X data, longranger, and FreeBayes. This stage is retained to allow reproduction of old Tree of Life assemblies, but is not run by standard any more and the code is not well-tested. For PacBio HiFi or Oxford Nanopore assemblies, this step should not be needed and is not recommended.
+This stage polishes a genome assembly using Illumina 10X data, longranger, and FreeBayes. This stage is retained to allow reproduction of old Tree of Life assemblies, but is not run by standard any more and the code is not well-tested. For PacBio HiFi or Oxford Nanopore Hifiasm assemblies, this step should not be needed and is not recommended.
 
 There are no options available for tuning this stage.
 
