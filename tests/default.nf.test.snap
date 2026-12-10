@@ -1,7 +1,7 @@
 {
     "icAdaBipu1 - test pri/alt, phased assembly, mitohifi on contigs, syncon, oatk for mito only": {
         "content": [
-            178,
+            179,
             {
                 "ASMSTATS": {
                     "asmstats": "1.0.0",
@@ -937,7 +937,7 @@
                 "asm_hap2_scaffolds_final.agp:md5,5739238314c4742c33568a70d945f803"
             ]
         ],
-        "timestamp": "2026-12-07T10:25:19.881274487",
+        "timestamp": "2026-12-10T11:01:50.146946936",
         "meta": {
             "nf-test": "0.9.5",
             "nextflow": "26.10.7"

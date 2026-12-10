@@ -59,7 +59,6 @@ workflow {
         params.hic_mapping_cram_chunk_size,
         params.scaffolding_cool_bin_size,
         params.busco_lineage_directory ? file(params.busco_lineage_directory, checkIfExists: true) : null,
-        params.busco_lineage,
         params.build_pretext_map,
         params.build_juicer_map,
         params.build_cooler_map,
@@ -189,7 +188,7 @@ output {
         path { spec ->
             spec.output.statistics.stats >> ["${spec.name}", "${specToAssemblyDir(spec)}/"].join("/")
             spec.output.statistics.merqury >> ["${spec.name}", "${specToAssemblyDir(spec)}", "merqury.${getPlatformShortName(spec.data.long_read.platform)}/"].join("/")
-            spec.output.statistics.busco >> ["${spec.name}", "${specToAssemblyDir(spec)}", "busco.${params.busco_lineage}/"].join("/")
+            spec.output.statistics.busco >> ["${spec.name}", "${specToAssemblyDir(spec)}", "busco.${spec.params.busco_lineage}/"].join("/")
         }
     }
     oatk {
@@ -247,7 +246,6 @@ workflow SANGERTOL_GENOMEASSEMBLY {
     val_hic_mapping_cram_chunk_size
     val_scaffolding_cool_bin_size
     val_busco_lineage_directory
-    val_busco_lineage
     val_build_pretext_map
     val_build_juicer_map
     val_build_cooler_map
@@ -268,7 +266,6 @@ workflow SANGERTOL_GENOMEASSEMBLY {
         val_hic_mapping_cram_chunk_size,
         val_scaffolding_cool_bin_size,
         val_busco_lineage_directory,
-        val_busco_lineage,
         val_build_pretext_map,
         val_build_juicer_map,
         val_build_cooler_map,
