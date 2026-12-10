@@ -211,7 +211,7 @@ The following options can be used when `organelle_assembler` is "oatk". One or b
 
 ## Assembly stage details
 
-Below are some brief descriptions of each of the stages of the pipeline, along with some rationale on why you would wish to enable or disable them, or how common ways to tune them in cases where you are having assembly issues.
+Below are some brief descriptions of each of the stages of the pipeline, along with some rationale on why you would wish to enable or disable them, and common ways to tune them in cases where you are having assembly issues.
 
 ### Nuclear assembly
 
