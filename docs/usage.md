@@ -209,6 +209,50 @@ The following options can be used when `organelle_assembler` is "oatk". One or b
   oatk_mito_hmm: /path/to/mito.fam
 ```
 
+## Assembly stage details
+
+Below are some brief descriptions of each of the stages of the pipeline, along with some rationale on why you would wish to enable or disable them, or how common ways to tune them in cases where you are having assembly issues.
+
+### Hifiasm assembly
+
+This stage assembles the raw input data to produce a draft genome assembly using [Hifiasm](https://github.com/chhylp123/hifiasm). By default, Hifiasm runs in its default "partially phased" mode, which does its best to produce two balanced haplotype assemblies with infrequent phase switches using just the raw long read data. This can be changed to produce a primary and alternate assembly by supplying `--primary` to `hifiasm_arguments` in the assembly specification - setting this may produce a more complete assembly at the cost of higher numbers of phase switches and a more incomplete alternate assembly.
+
+Other types of Hifiasm assembly can also be produced - if Hi-C data is provided and `phased_asssembly` is set to true, Hifiasm will run in Hi-C phasing mode, producing two Hi-C phased haplotype assemblies. If parental data is provided and `trio_assembly` is set to true, Hifiasm will run in trio-binning mode, producing two parental haplotype assemblies.
+
+Common hifiasm options for tuning the output assembly include `--hom-cov`, which sets the homozygous coverage (Hifiasm sometimes mis-estimates this), and `-s`, which sets the purging similarity threshold - lowering this can be useful in cases of very high heterozygosity. For a full lsit of options see the [Hifiasm parameter reference](https://hifiasm.readthedocs.io/en/latest/parameter-reference.html).
+
+This stage is skipped when providing pre-computed assemblies.
+
+### Decontamination
+
+This stage removes low-coverage contigs from the assembly using [syncon](https://github.com/c-zhou/syncon). Set a coverage threshold with `syncon_cutoff` - any contig in an assembly with an average syncmer-estimated coverage lower than this threshsold will be removed from the assembly.
+
+Note that this decontamination step is not a substitute for full taxonomy-based decontamination post-assembly. In cases where there is a low-coverage contaminant, this can strongly inflate the number of contigs, causing downstream steps - particularly Hi-C scaffolding - to choke and produce poor results. For optimum results, choose a cutoff carefully after examining a draft assembly and its kmer plots, such as those from MerquryFK. This method can be quite aggressive if improperly tuned and will remove ttarget contigs from the assembly.
+
+### Purging
+
+This stage purges retained haplotigs from a genome assembly using [purge_dups](https://github.com/dfguan/purge_dups). using assembly self-alignment and per-base coverage as evidence. It is most useful when running on a primary/alt assembly, though there are cases where it can improve the quality of Hi-C phased assemblies too. It should be enabled in cases where retained haplotypic duplication is evident in regions of the kmer spectra that should be single-copy.
+
+The purging stage can be tuned via two arguments: firstly, the cutoffs for low, mid, and high coverage can be set with `purging_cutoffs`. If not provided, these will be automatically calculated from the coverage of the assembly. Secondly, the `purge_middle` option can be set to true to purge haplotigs from within contigs, rather than just at the ends.
+
+See the [purge_dups](https://github.com/dfguan/purge_dups) documentation for more details on tuning these arguments.
+
+The efficacy of the purging stage can be judged by reviewing the pre- and post- purging MerquryFK plots and BUSCO scores.
+
+### Polishing
+
+This stage polishes a genome assembly using Illumina 10X data, longranger, and FreeBayes. This stage is retained to allow reproduction of old Tree of Life assemblies, but is not run by standard any more and the code is not well-tested. For PacBio HiFi or Oxford Nanopore assemblies, this step should not be needed and is not recommended.
+
+There are no options available for tuning this stage.
+
+### Scaffolding
+
+This stage scaffolds the assembly (joins contigs together, separated by gaps) using Hi-C data, and is recommended for all assemblies. By default, scaffolding is run on each haplotype assembly individually using [YaHS](https://github.com/c-zhou/yahs). The Hi-C data is first mapped to the assembly, by default using [bwa-mem2](https://github.com/bwa-mem2/bwa-mem2), before scaffolding. The scaffolding can be tuned by supplying arguments to `yahs_arguments` - see the [YaHS documentation](https://github.com/c-zhou/yahs) for a list of options. For each scaffolded assembly, a number of Hi-C contact map visualisations are also produced - by default a [PretextMap](https://github.com/sanger-tol/PretextMap) (and corresponding PNG) and [Cooler](https://github.com/open2c/cooler) are produced.
+
+In some cases, scaffolding of is not possible due to the number of contigs (YaHS has a hard limit at 45k), or the large number of contigs results in a poor scaffolding result. In these cases it is possible to first conduct reference-based scaffolding using [RagTag](https://github.com/malonge/RagTag) by setting `scaffolding_mode: ragtag_yahs`. A reference genome for scaffolding can be provided by setting `ragtag_reference`; if one is not provided, the first haplotype assembly will be used as the reference for RagTag scaffolding after scaffolding with YaHS. In this mode, genomes that are scaffolded by RagTag are subsequently re-scaffolded with YaHS to correct assembly errors, or errors from the reference-based scaffolding. The `ragtag` process itself can be tuned by setting `ragtag_arguments`.
+
+For large genomes (>5 Gb), mapping with `bwa-mem2` can be prohibitively expensive, both in terms of genome indexing (which requires 28X the genome size in memory), as well as mapping speed. In these cases, you can switch the aligner to [minimap2](https://github.com/lh3/minimap2/) by passing the `--hic_aligner minimap2` parameter.
+
 ## Additional setup procedures
 
 ### CRAM files for Hi-C and Illumina input data
