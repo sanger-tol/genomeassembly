@@ -10,7 +10,7 @@
   find_plastid: false
   hifiasm_bin_arguments: -f0
   hifiasm_arguments: --n-hap 4
-  busco_lineage: eukarya_odb12
+  busco_lineage: eukaryota_odb12
 - id: icAdaBipu1.pri.tetraploid.nopurge
   assembly_type: nuclear
   long_read_dataset: icAdaBipu1
@@ -23,4 +23,4 @@
   find_plastid: false
   hifiasm_bin_arguments: -f0
   hifiasm_arguments: --n-hap 4
-  busco_lineage: eukarya_odb12
+  busco_lineage: eukaryota_odb12
