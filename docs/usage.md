@@ -221,7 +221,7 @@ This stage assembles the raw input data to produce a draft genome assembly using
 
 Other types of Hifiasm assembly can also be produced - if Hi-C data is provided and `phased_asssembly` is set to true, Hifiasm will run in Hi-C phasing mode, producing two Hi-C phased haplotype assemblies. If parental data is provided and `trio_assembly` is set to true, Hifiasm will run in trio-binning mode, producing two parental haplotype assemblies.
 
-Common hifiasm options for tuning the output assembly include `--hom-cov`, which sets the homozygous coverage (Hifiasm sometimes mis-estimates this), and `-s`, which sets the purging similarity threshold - lowering this can be useful in cases of very high heterozygosity. For a full list of options see the [Hifiasm parameter reference](https://hifiasm.readthedocs.io/en/latest/parameter-reference.html).
+Common hifiasm options for tuning the output assembly that can also be specified in `hifiasm_arguments` include `--hom-cov`, which sets the homozygous coverage (Hifiasm sometimes mis-estimates this), and `-s`, which sets the purging similarity threshold - lowering this can be useful in cases of very high heterozygosity. For a full list of options see the [Hifiasm parameter reference](https://hifiasm.readthedocs.io/en/latest/parameter-reference.html).
 
 This stage is skipped when providing pre-computed assemblies.
 
