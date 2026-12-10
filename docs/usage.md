@@ -267,7 +267,7 @@ The operation of MitoHiFi can be tuned by choosing a different reference, and by
 
 #### Oatk
 
-This step assembles organellar genomes (plastid and mitochondria) using a de-novo assembly approach via [oatk](https://github.com/c-zhou/oatk). Briefly, oatk produces a de-Bruijn graph of syncmers using only syncmers present above a given copy number (`oatk_coverage_cutoff`). Unitigs in this graph are then annotated with HMMs (provided via `oatk_{mito,pltd}_hmm`) and these annotations are used to pull out and linearise organellar assemblies from the graph.
+This step assembles organellar genomes (plastid and mitochondrion) using a de-novo assembly approach via [oatk](https://github.com/c-zhou/oatk). Briefly, oatk produces a de-Bruijn graph of syncmers using only syncmers present above a given copy number (`oatk_coverage_cutoff`). Unitigs in this graph are then annotated with HMMs (provided via `oatk_{mito,pltd}_hmm`) and these annotations are used to pull out and linearise organellar assemblies from the graph.
 
 Oatk performs well for most taxonomic groups, and makes no assumption about circularity. It performs much better than MitoHifi in cases where the organellar genome structure is complex. However, the approach can be quite sensitive to the HMMs used - it is important to provide a set of HMMs appropriate for the taxonomic group being assembled. A set of pre-compiled HMMs are available as part of [OatkDB](https://github.com/c-zhou/OatkDB/) for many taxonomic groups.
 
