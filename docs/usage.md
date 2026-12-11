@@ -100,7 +100,7 @@ These options can be used if the `assembly_type` field is set to "nuclear".
 | `polishing_dataset`             | -          | Sample identifier from which to find 10X reads for polishing. Must have an `illumina_10x` platform entry.                                 |
 | `maternal_dataset`              | -          | Sample identifier from which to find maternal reads for trio assembly.                                                                    |
 | `maternal_platform`             | -          | Platform for maternal reads: `illumina`, `illumina_10x`, `pacbio_hifi`, or `oxford_nanopore`.                                             |
-| `paternal_dataset`              | -          | Sample identifier from which to find maternal reads for trio assembly.                                                                    |
+| `paternal_dataset`              | -          | Sample identifier from which to find paternal reads for trio assembly.                                                                    |
 | `paternal_platform`             | -          | Platform for paternal reads: `illumina`, `illumina_10x`, `pacbio_hifi`, or `oxford_nanopore`.                                             |
 | `long_read_1n_coverage`         | -          | Haploid/1n coverage of the target genome in the long read dataset.                                                                        |
 | `phased_assembly`               | `false`    | Produce a phased Hifiasm assembly with Hi-C data. Requires `hic_dataset`.                                                                 |
@@ -208,6 +208,70 @@ The following options can be used when `organelle_assembler` is "oatk". One or b
   long_read_platform: pacbio_hifi
   oatk_mito_hmm: /path/to/mito.fam
 ```
+
+## Assembly stage details
+
+Below are some brief descriptions of each of the stages of the pipeline, along with some rationale on why you would wish to enable or disable them, and common ways to tune them in cases where you are having assembly issues.
+
+### Nuclear assembly
+
+#### Hifiasm assembly
+
+This stage assembles the raw input data to produce a draft genome assembly using [Hifiasm](https://github.com/chhylp123/hifiasm). By default, Hifiasm runs in its default "partially phased" mode, which does its best to produce two balanced haplotype assemblies with infrequent phase switches using just the raw long read data. This can be changed to produce a primary and alternate assembly by supplying `--primary` to `hifiasm_arguments` in the assembly specification - setting this may produce a more complete assembly at the cost of higher numbers of phase switches and a more incomplete alternate assembly.
+
+Other types of Hifiasm assembly can also be produced - if Hi-C data is provided and `phased_asssembly` is set to true, Hifiasm will run in Hi-C phasing mode, producing two Hi-C phased haplotype assemblies. If parental data is provided and `trio_assembly` is set to true, Hifiasm will run in trio-binning mode, producing two parental haplotype assemblies.
+
+Common hifiasm options for tuning the output assembly that can also be specified in `hifiasm_arguments` include `--hom-cov`, which sets the homozygous coverage (Hifiasm sometimes mis-estimates this), and `-s`, which sets the purging similarity threshold - lowering this can be useful in cases of very high heterozygosity. For a full list of options see the [Hifiasm parameter reference](https://hifiasm.readthedocs.io/en/latest/parameter-reference.html).
+
+This stage is skipped when providing pre-computed assemblies.
+
+#### Decontamination
+
+This stage removes low-coverage contigs from the assembly using [syncon](https://github.com/c-zhou/syncon). Set a coverage threshold with `syncon_cutoff` - any contig in an assembly with an average syncmer-estimated coverage lower than this threshsold will be removed from the assembly.
+
+Note that this decontamination step is not a substitute for full taxonomy-based decontamination post-assembly. In cases where there is a low-coverage contaminant, this can strongly inflate the number of contigs, causing downstream steps - particularly Hi-C scaffolding - to choke and produce poor results. For optimum results, choose a cutoff carefully after examining a draft assembly and its kmer plots, such as those from MerquryFK. This method can be quite aggressive if improperly tuned and will remove target contigs from the assembly as happily as it will remove contaminants.
+
+#### Purging
+
+This stage purges retained haplotigs from a genome assembly using [purge_dups](https://github.com/dfguan/purge_dups) using assembly self-alignment and per-base coverage as evidence. It is most useful when running on a primary/alt assembly, though there are cases where it can improve the quality of Hi-C phased assemblies too. It should be enabled in cases where retained haplotypic duplication is evident in regions of the kmer spectra that should be single-copy.
+
+The purging stage can be tuned via two arguments: firstly, the cutoffs for low, mid, and high coverage can be set with `purging_cutoffs`. If not provided, these will be automatically calculated from the coverage of the assembly. Secondly, the `purge_middle` option can be set to true to purge haplotigs from within contigs, rather than just at the ends. This option is more aggressive and can lead to overpurging of the assembly.
+
+See the [purge_dups](https://github.com/dfguan/purge_dups) documentation for more details on tuning these arguments.
+
+The efficacy of the purging stage can be judged by reviewing the pre- and post- purging MerquryFK plots and BUSCO scores.
+
+#### Polishing
+
+This stage polishes a genome assembly using Illumina 10X data, longranger, and FreeBayes. This stage is retained to allow reproduction of old Tree of Life assemblies, but is not run by standard any more and the code is not well-tested. For PacBio HiFi or Oxford Nanopore Hifiasm assemblies, this step should not be needed and is not recommended.
+
+There are no options available for tuning this stage.
+
+#### Scaffolding
+
+This stage scaffolds the assembly (joins contigs together, separated by gaps) using Hi-C data, and is recommended for all assemblies. By default, scaffolding is run on each haplotype assembly individually using [YaHS](https://github.com/c-zhou/yahs). The Hi-C data is first mapped to the assembly, by default using [bwa-mem2](https://github.com/bwa-mem2/bwa-mem2), before scaffolding. The scaffolding can be tuned by supplying arguments to `yahs_arguments` - see the [YaHS documentation](https://github.com/c-zhou/yahs) for a list of options. For each scaffolded assembly, a number of Hi-C contact map visualisations are also produced - by default a [PretextMap](https://github.com/sanger-tol/PretextMap) (and corresponding PNG) and [Cooler](https://github.com/open2c/cooler) are produced.
+
+In some cases, scaffolding of is not possible due to the number of contigs (YaHS has a hard limit at 45k), or the large number of contigs results in a poor scaffolding result. In these cases it is possible to first conduct reference-based scaffolding using [RagTag](https://github.com/malonge/RagTag) by setting `scaffolding_mode: ragtag_yahs`. A reference genome for scaffolding can be provided by setting `ragtag_reference`; if one is not provided, the first haplotype assembly will be used as the reference for RagTag scaffolding after scaffolding with YaHS. In this mode, genomes that are scaffolded by RagTag are subsequently re-scaffolded with YaHS to correct assembly errors, or errors from the reference-based scaffolding. The `ragtag` process itself can be tuned by setting `ragtag_arguments`.
+
+For large genomes (>5 Gb), mapping with `bwa-mem2` can be prohibitively expensive, both in terms of genome indexing (which requires 28X the genome size in memory), as well as mapping speed. In these cases, you can switch the aligner to [minimap2](https://github.com/lh3/minimap2/) by passing the `--hic_aligner minimap2` parameter.
+
+### Organellar assembly
+
+#### MitoHiFi
+
+This step assembles a mitochondrial genome using a reference-based assembly via [MitoHiFi](https://github.com/marcelauliano/MitoHiFi). You must supply either a species name to use to find a reference genome, via `mitohifi_reference_species`, or alternatively provide a mitochondrial reference genome and annotation yourself via `mitohifi_mito_reference_fa` and `mitohifi_mito_reference_gb`. You must also provide the mitochondrial genetic code to use for gene prediction via `mitohifi_mito_genetic_code`. The pipeline works by mapping reads to the reference, before assembling them and then annotating the output contigs with the reference annotation to choose a final mitochondrial contig.
+
+The efficacy of this approach depends on the taxonomic clade; for taxa with simple and well-annotated mitochondria, such as those in metazoa, this approach often works well. However, this tool is not well-suited for taxonomic groups with large, complex mitochondria (such as plants), multipartite mitochondrial genomes, linear mitochondrial genomes, or those that are poorly represented in databases. In these cases, `oatk` is a better choice for organellar assembly.
+
+The operation of MitoHiFi can be tuned by choosing a different reference, and by tuning `mitohifi_arguments` (see the [MitoHiFi documentation](https://github.com/marcelauliano/MitoHiFi) for more details).
+
+#### Oatk
+
+This step assembles organellar genomes (plastid and mitochondrion) using a de-novo assembly approach via [oatk](https://github.com/c-zhou/oatk). Briefly, oatk produces a de-Bruijn graph of syncmers using only syncmers present above a given copy number (`oatk_coverage_cutoff`). Unitigs in this graph are then annotated with HMMs (provided via `oatk_{mito,pltd}_hmm`) and these annotations are used to pull out and linearise organellar assemblies from the graph.
+
+Oatk performs well for most taxonomic groups, and makes no assumption about circularity. It performs much better than MitoHifi in cases where the organellar genome structure is complex. However, the approach can be quite sensitive to the HMMs used - it is important to provide a set of HMMs appropriate for the taxonomic group being assembled. A set of pre-compiled HMMs are available as part of [OatkDB](https://github.com/c-zhou/OatkDB/) for many taxonomic groups.
+
+Other options to tune `oatk` include `oatk_kmer_size`, which changes the length of the syncmer used for graph construction, and `oatk_arguments`, via which other CLI arguments can be provided (see the [oatk documentation](https://github.com/c-zhou/oatk) for more details).
 
 ## Additional setup procedures
 
