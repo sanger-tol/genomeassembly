@@ -8,6 +8,7 @@
   hifiasm_arguments: --primary
   mitohifi_reference_species: Vespula germanica
   mitohifi_mito_genetic_code: 5
+  busco_lineage: insecta_odb12
 - id: iyVesGerm1.phased
   assembly_type: nuclear
   long_read_dataset: iyVesGerm1
@@ -15,6 +16,7 @@
   hic_dataset: iyVesGerm1
   phased_assembly: true
   find_mito: false
+  busco_lineage: insecta_odb12
 - id: iyVesGerm1.oatk
   assembly_type: organellar
   organelle_assembler: oatk
