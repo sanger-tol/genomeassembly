@@ -3,7 +3,7 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## v1.2.0dev - unnamed - [unreleased]
+## v1.2.0 - Gembreaker - [2026-12-14]
 
 ### Added
 
@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Note that this decontamination step is not a substitute for full taxonomy-based decontamination post-assembly. Its intention is to aid in the reduction of contig numbers, which can hinder scaffolding, in cases where there is a clear lower-coverage contaminant in the dataset that is easily separable by coverage.
   - This method can be quite aggressive if improperly tuned - it is recommended to check MerquryFK kmer spectra and BUSCO scores post-decontamination to ensure that only the expected sequence has been removed.
 - [#202](https://github.com/sanger-tol/genomeassembly/pull/202) PretextMap contact maps now use the new `vcsqrt` normalisation method.
-- [#203](https://github.com/sanger-tol/genomeassembly/pull/205) `busco_lineage` is now specified in the aassembly specification YAML rather than as a pipeline paramter. This reverts to the previous behhaviour from [#165](https://github.com/sanger-tol/genomeassembly/pull/165).
+- [#203](https://github.com/sanger-tol/genomeassembly/pull/205) `busco_lineage` is now specified in the aassembly specification YAML rather than as a pipeline paramter. This reverts to the previous behaviour from [#165](https://github.com/sanger-tol/genomeassembly/pull/165).
 
 ### Fixed
 
