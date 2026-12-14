@@ -8,6 +8,7 @@
   polish: false
   find_mito: true
   find_plastid: false
+  busco_lineage: eukaryota_odb12
   hifiasm_bin_arguments: -f0
   hifiasm_arguments: --primary
   mitohifi_mito_reference_fa: https://tolit.cog.sanger.ac.uk/test-data/resources/genomeassembly/mitohifi/PQ668616.1.subset.fasta
@@ -19,9 +20,12 @@
   long_read_platform: pacbio_hifi
   hic_dataset: icAdaBipu1
   phased_assembly: true
+  decontaminate: true
+  syncon_cutoff: 4
   find_mito: false
   find_plastid: false
   hifiasm_bin_arguments: -f0
+  busco_lineage: eukaryota_odb12
 - id: icAdaBipu1.oatk
   assembly_type: organellar
   organelle_assembler: oatk

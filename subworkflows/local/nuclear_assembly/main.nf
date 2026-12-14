@@ -1,4 +1,5 @@
 include { GENOME_STATISTICS                           } from '../../../subworkflows/sanger-tol/genome_statistics'
+include { DECONTAMINATION                             } from '../../../subworkflows/local/decontamination'
 include { HIFIASM_ASSEMBLY                            } from '../../../subworkflows/local/hifiasm_assembly'
 include { MITOHIFI_ASSEMBLY                           } from '../../../subworkflows/local/mitohifi_assembly'
 include { PURGING                                     } from '../../../subworkflows/local/purging'
@@ -20,7 +21,6 @@ workflow NUCLEAR_ASSEMBLY {
     val_hic_mapping_cram_chunk_size
     val_scaffolding_cool_bin_size
     val_busco_lineage_directory
-    val_busco_lineage
     val_build_pretext_map
     val_build_juicer_map
     val_build_cooler_map
@@ -52,6 +52,15 @@ workflow NUCLEAR_ASSEMBLY {
         ch_stages.filter { stage -> stage.stage == "hifiasm" },
     )
     ch_assemblies = ch_assemblies.mix(HIFIASM_ASSEMBLY.out.hifiasm_assemblies)
+
+    //
+    // Subworkflow: remove low-coverage contigs with syncon
+    //
+    DECONTAMINATION(
+        ch_stages.filter { stage -> stage.stage == "decontamination" },
+        ch_assemblies,
+    )
+    ch_assemblies = ch_assemblies.mix(DECONTAMINATION.out.decontaminated_assemblies)
 
     //
     // Subworkflow: purge assemblies with purge_dups pipeline
@@ -96,7 +105,7 @@ workflow NUCLEAR_ASSEMBLY {
         def out_spec = spec + [_n_haps: haps.size()]
         assemblies: [out_spec, haps]
         fastk: [out_spec, spec.data.long_read.fk_hist, spec.data.long_read.fk_ktab, spec.data.maternal.haptab, spec.data.paternal.haptab]
-        busco_lineage: [out_spec, val_busco_lineage]
+        busco_lineage: [out_spec, spec.params.busco_lineage]
     }
 
     GENOME_STATISTICS(
@@ -106,21 +115,27 @@ workflow NUCLEAR_ASSEMBLY {
         val_busco_lineage_directory,
     )
 
-    ch_merqury_to_join = GENOME_STATISTICS.out.merqury
+    ch_statistics_stats = GENOME_STATISTICS.out.stats.map { spec, stats ->
+        return spec.subMap(["id", "stage", "data", "params", "tools"]) + [output: [statistics: [stats: stats]]]
+    }
+
+    ch_merqury = GENOME_STATISTICS.out.merqury
         .map { meta, files ->
             // If we have <=2 haps, MerquryFK runs only once so we need to fix the key size to 1
             def key = groupKey(meta - meta.subMap("_hap"), meta._n_haps > 2 ? meta._n_haps : 1)
             return [key, files]
         }
         .groupTuple(by: 0)
-        .map { meta, files -> [meta.getGroupTarget(), files.flatten().sort { it -> it.getName() }] }
-
-    ch_statistics = GENOME_STATISTICS.out.stats
-        .join(GENOME_STATISTICS.out.busco, remainder: true)
-        .join(ch_merqury_to_join, remainder: true)
-        .map { spec, stats, busco, merqury ->
-            return spec.subMap(["id", "stage", "data", "params", "tools"]) + [output: [statistics: [stats: stats, busco: busco, merqury: merqury]]]
+        .map { meta, files ->
+            def spec = meta.getGroupTarget()
+            return spec.subMap(["id", "stage", "data", "params", "tools"]) + [output: [statistics: [merqury: files.flatten().sort { it -> it.getName() }]]]
         }
+
+    ch_busco = GENOME_STATISTICS.out.busco.map { spec, busco ->
+        return spec.subMap(["id", "stage", "data", "params", "tools"]) + [output: [statistics: [busco: busco]]]
+    }
+
+    ch_statistics = ch_statistics_stats.mix(ch_merqury).mix(ch_busco)
 
     //
     // Subworkflow: Find organellar genomes using mitohifi
@@ -162,6 +177,11 @@ workflow NUCLEAR_ASSEMBLY {
         .filter { spec, hifiasm -> hifiasm.id in spec.hashes.values() }
         .map { spec, hifiasm -> spec + hifiasm }
 
+    ch_decontamination_out = ch_output_specs
+        .combine(DECONTAMINATION.out.decontamination_output)
+        .filter { spec, decon -> decon.id in spec.hashes.values() }
+        .map { spec, decon -> spec + decon }
+
     ch_purging_out = ch_output_specs
         .combine(PURGING.out.purging_output)
         .filter { spec, purging -> purging.id in spec.hashes.values() }
@@ -193,12 +213,13 @@ workflow NUCLEAR_ASSEMBLY {
         .map { spec, index -> spec + index }
 
     emit:
-    hifiasm       = ch_hifiasm_out
-    purging       = ch_purging_out
-    polishing     = ch_polishing_out
-    scaffolding   = ch_scaffolding_out
-    organelle     = ch_organelle_out
-    statistics    = ch_statistics_out
-    stage_indexes = ch_stage_indexes
-    spec_indexes  = INDEX_SPEC.out.spec
+    hifiasm         = ch_hifiasm_out
+    decontamination = ch_decontamination_out
+    purging         = ch_purging_out
+    polishing       = ch_polishing_out
+    scaffolding     = ch_scaffolding_out
+    organelle       = ch_organelle_out
+    statistics      = ch_statistics_out
+    stage_indexes   = ch_stage_indexes
+    spec_indexes    = INDEX_SPEC.out.spec
 }

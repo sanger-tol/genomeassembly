@@ -6,6 +6,7 @@
   purge: true
   find_mito: true
   hifiasm_arguments: --primary
+  busco_lineage: dikarya_odb12
 - id: gsMetZobe1.phased
   assembly_type: nuclear
   long_read_dataset: gsMetZobe1
@@ -13,6 +14,7 @@
   hic_dataset: gsMetZobe1
   phased_assembly: true
   find_mito: false
+  busco_lineage: dikarya_odb12
 - id: gsMetZobe1.oatk
   assembly_type: organellar
   organelle_assembler: oatk

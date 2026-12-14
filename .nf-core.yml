@@ -38,12 +38,12 @@ lint:
     - validation.summary.beforeText
     - validation.summary.afterText
     - params.input
-nf_core_version: 4.2.1
+nf_core_version: 4.2.2
 repository_type: pipeline
 template:
   org: sanger-tol
   name: genomeassembly
-  description: A bioinformatics best-practice analysis pipeline for genome assembly from PacBio CCS and HiC reads
+  description: A Nextflow pipeline for the production of genome assemblies from long reads and Hi-C data for the Tree of Life project.
   author: "Ksenia Krashennikova"
   force: true
   outdir: .
@@ -52,4 +52,4 @@ template:
     - multiqc
     - fastqc
   is_nfcore: false
-  version: 1.1.0
+  version: 1.2.0

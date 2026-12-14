@@ -2,7 +2,7 @@
     "$schema": "https://json-schema.org/draft/2020-12/schema",
     "$id": "https://raw.githubusercontent.com/sanger-tol/genomeassembly/master/nextflow_schema.json",
     "title": "sanger-tol/genomeassembly pipeline parameters",
-    "description": "A bioinformatics best-practice analysis pipeline for genome assembly from PacBio CCS and HiC reads",
+    "description": "A Nextflow pipeline for the production of genome assemblies from long reads and Hi-C data for the Tree of Life project.",
     "type": "object",
     "$defs": {
         "input_output_options": {
@@ -160,14 +160,8 @@
                     "description": "Path to a local directory containing pre-downloade BUSCO lineages.",
                     "help_text": "Lineage datasets can be downloaded using `busco --download`.",
                     "format": "directory-path"
-                },
-                "busco_lineage": {
-                    "type": "string",
-                    "default": "auto_euk",
-                    "description": "Name of the BUSCO lineage to use for assembly QC. Defaults to \"auto_euk\" which will automatically try to choose the most appropriate eukaryotic BUSCO lineage."
                 }
-            },
-            "required": ["busco_lineage"]
+            }
         },
         "organelle_assembly_options": {
             "title": "Organelle assembly options",

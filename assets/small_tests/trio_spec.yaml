@@ -9,6 +9,7 @@
   hic_dataset: aBomVar4
   trio_assembly: true
   hifiasm_bin_arguments: -f0
+  busco_lineage: eukaryota_odb12
 - id: aBomVar4.mitohifi
   assembly_type: organellar
   organelle_assembler: mitohifi
