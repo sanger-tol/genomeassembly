@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v1.2.1 - Gembreaker (patch 1) - [2026-12-15]
+
+### Added
+
+- [#211](https://github.com/sanger-tol/genomeassembly/pull/211) The MITOHIFI_FINDMITOREFERENCE process now retries on exit code 1, with a dynamic backoff. Additionally, the process is limited so that only one instance can run at any time. This should make it more robust to API request rejections, which otherwise cause the pipeline to fail.
+
 ## v1.2.0 - Gembreaker - [2026-12-14]
 
 ### Added
