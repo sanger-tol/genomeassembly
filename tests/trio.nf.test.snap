@@ -108,7 +108,7 @@
                     "samtools": 1.25
                 },
                 "Workflow": {
-                    "sanger-tol/genomeassembly": "v1.2.0"
+                    "sanger-tol/genomeassembly": "v1.2.1"
                 },
                 "YAHS": {
                     "yahs": "1.2.2"
