@@ -56,10 +56,10 @@ workflow SCAFFOLDING {
     //
     ch_post_hic_inputs = CRAM_MAP_ILLUMINA_HIC.out.bam
         .combine(CRAM_MAP_ILLUMINA_HIC.out.bam_index.filter { _meta, idx -> idx.getExtension() == "csi" }, by: 0)
-        .combine(ch_hic_mapping_inputs.haps, by: 0)
+        .combine(ch_hic_mapping_inputs, by: 0)
         .combine(ch_scaffolding_specs)
-        .filter { input_spec, _bam, _csi, _hap, scaf_spec -> input_spec.id == scaf_spec.prevID }
-        .map { input_spec, bam, csi, hap, scaf_spec ->
+        .filter { input_spec, _bam, _csi, _hap, _cram, _aligner, scaf_spec -> input_spec.id == scaf_spec.prevID }
+        .map { input_spec, bam, csi, hap, _cram, _aligner, scaf_spec ->
             [scaf_spec + input_spec.subMap(["_hap", "_nhaps"]), hap, bam, csi]
         }
 
