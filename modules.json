@@ -42,7 +42,7 @@
                     },
                     "bwamem2/index": {
                         "branch": "master",
-                        "git_sha": "7b3452a23773f687ededb4befd037920e5a51341",
+                        "git_sha": "7d3341b9b2090744bde2c498ba49768f5e3c50cd",
                         "installed_by": ["cram_map_illumina_hic"]
                     },
                     "cooler/cload": {
@@ -212,8 +212,8 @@
                     },
                     "samtools/index": {
                         "branch": "master",
-                        "git_sha": "a582d5633f7df32396681ef4458068e2b509ca91",
-                        "installed_by": ["cram_map_illumina_hic"]
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["cram_mappingprep"]
                     },
                     "samtools/merge": {
                         "branch": "master",
@@ -222,8 +222,8 @@
                     },
                     "samtools/splitheader": {
                         "branch": "master",
-                        "git_sha": "a582d5633f7df32396681ef4458068e2b509ca91",
-                        "installed_by": ["cram_map_illumina_hic"]
+                        "git_sha": "9804fc814f848fd7100b2203e35ff6d5321d031f",
+                        "installed_by": ["cram_mappingprep"]
                     },
                     "samtools/stats": {
                         "branch": "master",
@@ -302,17 +302,17 @@
                     },
                     "cramalign/bwamem2alignhic": {
                         "branch": "main",
-                        "git_sha": "3f65725eb72ebad4004d9c5b18817121c5e39a3f",
+                        "git_sha": "a081a70f1d12012744f5e50d8a16c94c9a466433",
                         "installed_by": ["cram_map_illumina_hic"]
                     },
                     "cramalign/gencramchunks": {
                         "branch": "main",
-                        "git_sha": "d4ca71bc08dc21d68af38c147cbd972c8e25c3e0",
-                        "installed_by": ["cram_map_illumina_hic"]
+                        "git_sha": "620b5e4cb7b350825cfc6499c9f941e7486e6ba6",
+                        "installed_by": ["cram_mappingprep"]
                     },
                     "cramalign/minimap2alignhic": {
                         "branch": "main",
-                        "git_sha": "3f65725eb72ebad4004d9c5b18817121c5e39a3f",
+                        "git_sha": "0012a77567a1d1e716f5bf44f007857c9548a6e5",
                         "installed_by": ["cram_map_illumina_hic"]
                     },
                     "fastxalign/minimap2align": {
@@ -366,8 +366,13 @@
                     },
                     "cram_map_illumina_hic": {
                         "branch": "main",
-                        "git_sha": "b4f355d97544ff307069daa8e89aa83775c7acc5",
+                        "git_sha": "620b5e4cb7b350825cfc6499c9f941e7486e6ba6",
                         "installed_by": ["subworkflows"]
+                    },
+                    "cram_mappingprep": {
+                        "branch": "main",
+                        "git_sha": "620b5e4cb7b350825cfc6499c9f941e7486e6ba6",
+                        "installed_by": ["cram_map_illumina_hic"]
                     },
                     "fasta_10x_polishing_longranger_freebayes": {
                         "branch": "main",

@@ -110,6 +110,7 @@ These options can be used if the `assembly_type` field is set to "nuclear".
 | `polish`                        | `false`    | Polish the assembly using Illumina 10X data, longranger and FreeBayes.                                                                    |
 | `scaffold`                      | `true`     | Map Hi-C reads and scaffold the assembly.                                                                                                 |
 | `scaffolding_mode`              | `yahs`     | Which approach to use for scaffolding - YaHS only, or YaHS with RagTag.                                                                   |
+| `hic_aligner`                   | `bwamem2`  | Which aligner to use to map Hi-C - bwamem2 or minimap2.                                                                                   |
 | `find_mito`                     | `true`     | Enable mitochondrial genome assembly/search with Mitohifi.                                                                                |
 | `find_plastid`                  | `false`    | Enable plastid genome assembly/search with Mitohifi.                                                                                      |
 | `hifiasm_bin_arguments`         | -          | Additional command-line arguments for Hifiasm overlap graph generation (e.g., error correction options).                                  |
@@ -253,7 +254,7 @@ This stage scaffolds the assembly (joins contigs together, separated by gaps) us
 
 In some cases, scaffolding of is not possible due to the number of contigs (YaHS has a hard limit at 45k), or the large number of contigs results in a poor scaffolding result. In these cases it is possible to first conduct reference-based scaffolding using [RagTag](https://github.com/malonge/RagTag) by setting `scaffolding_mode: ragtag_yahs`. A reference genome for scaffolding can be provided by setting `ragtag_reference`; if one is not provided, the first haplotype assembly will be used as the reference for RagTag scaffolding after scaffolding with YaHS. In this mode, genomes that are scaffolded by RagTag are subsequently re-scaffolded with YaHS to correct assembly errors, or errors from the reference-based scaffolding. The `ragtag` process itself can be tuned by setting `ragtag_arguments`.
 
-For large genomes (>5 Gb), mapping with `bwa-mem2` can be prohibitively expensive, both in terms of genome indexing (which requires 28X the genome size in memory), as well as mapping speed. In these cases, you can switch the aligner to [minimap2](https://github.com/lh3/minimap2/) by passing the `--hic_aligner minimap2` parameter.
+For large genomes (>5 Gb), mapping with `bwa-mem2` can be prohibitively expensive, both in terms of genome indexing (which requires 28X the genome size in memory), as well as mapping speed. In these cases, you can switch the aligner to [minimap2](https://github.com/lh3/minimap2/) by setting the `hic_aligner:` specification parameter.
 
 ### Organellar assembly
 

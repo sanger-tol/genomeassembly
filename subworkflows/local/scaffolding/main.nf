@@ -10,7 +10,6 @@ workflow SCAFFOLDING {
     take:
     ch_scaffolding_specs // spec
     ch_assemblies // [meta, [haps]]
-    val_hic_aligner // "bwamem2" or "minimap2"
     val_hic_mapping_cram_chunk_size // int > 1
     val_cool_bin // int > 1
     val_build_pretext_map
@@ -32,22 +31,21 @@ workflow SCAFFOLDING {
             haps
                 .withIndex()
                 .collect { asm, idx ->
-                    [input_spec + [_hap: "hap${idx + 1}", _nhaps: haps.size()], asm, spec.data.hic.reads]
+                    [
+                        input_spec + [_hap: "hap${idx + 1}", _nhaps: haps.size()],
+                        asm,
+                        spec.data.hic.reads,
+                        spec.params.hic_aligner,
+                    ]
                 }
         }
         .unique()
-        .multiMap { spec, asm, hic_reads ->
-            haps: [spec, asm]
-            hic_reads: [spec, hic_reads]
-        }
 
     //
     // Subworkflow: Map Hi-C data to each assembly
     //
     CRAM_MAP_ILLUMINA_HIC(
-        ch_hic_mapping_inputs.haps,
-        ch_hic_mapping_inputs.hic_reads,
-        val_hic_aligner,
+        ch_hic_mapping_inputs,
         val_hic_mapping_cram_chunk_size,
     )
 

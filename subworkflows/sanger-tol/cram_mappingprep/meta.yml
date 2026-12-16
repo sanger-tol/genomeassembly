@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/sanger-tol/nf-core-modules/main/subworkflows/yaml-schema.json
+name: "cram_mappingprep"
+description: |
+  Prepare a set of CRAM files for chunked mapping. Indexes the CRAM files if no index is present,
+  calculates the chunking, and extracts the @RG header lines.
+
+  Emits a combined channel with one entry per CRAM chunk with the readgroups, CRAM, index, and chunk information.
+  Also emits a separate channel with a total chunk number to aid in group sizing.
+keywords:
+  - hic
+  - prepare
+  - cram
+  - index
+  - read groups
+components:
+  - cramalign/gencramchunks
+  - samtools/index:
+      git_remote: https://github.com/nf-core/modules.git
+  - samtools/splitheader:
+      git_remote: https://github.com/nf-core/modules.git
+input:
+  - ch_cram:
+      type: file
+      description: |
+        Input channel - a list of CRAM files.
+        Structure: [ val(meta), [path(cram)] ]
+  - val_cram_chunk_size:
+      type: integer
+      description: Size of chunk to split CRAM files into
+output:
+  - prepared_cram:
+      type: file
+      description: |
+        Channel containing the CRAM files prepared for mapping, with readgroups, CRAM, index, and chunk information.
+        Structure: [ val(meta), [readgroup lines], path(cram), path(crai), chunk_number, [start, end] ]
+  - n_cram_chunks:
+      type: file
+      description: |
+        Number of CRAM chunks
+        Structure: [ val(meta), n_chunks ]
+authors:
+  - "@prototaxites"
+maintainers:
+  - "@prototaxites"

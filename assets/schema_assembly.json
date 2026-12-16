@@ -149,6 +149,13 @@
                 "enum": ["yahs", "ragtag_yahs"],
                 "meta": "scaffolding_mode"
             },
+            "hic_aligner": {
+                "type": "string",
+                "description": "Which aligner to use for Hi-C mapping - bwamem2 or minimap2. Minimap2 is recommended for large genomes due to its lower memory usage.",
+                "default": "bwamem2",
+                "enum": ["bwamem2", "minimap2"],
+                "meta": "hic_aligner"
+            },
             "find_mito": {
                 "type": "boolean",
                 "description": "Enable mitochondrial genome assembly/search.",

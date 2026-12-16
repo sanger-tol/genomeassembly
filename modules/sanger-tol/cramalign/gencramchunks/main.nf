@@ -15,14 +15,20 @@ process CRAMALIGN_GENCRAMCHUNKS {
     task.ext.when == null || task.ext.when
 
     exec:
+    if (workflow.stubRun) {
+        chunkn = [0]
+        slices = [[0, 0]]
+        return null
+    }
+
     def n_slices = file(crai).countLines(decompress: true)
-    def size     = cram_bin_size
-    def n_bins   = Math.ceil(n_slices / size).toInteger()
-    chunkn       = (0..<n_bins).collect()
-    slices       = chunkn.collect { chunk ->
+    def size = cram_bin_size
+    def n_bins = Math.ceil(n_slices / size).toInteger()
+    chunkn = (0..<n_bins).collect()
+    slices = chunkn.collect { chunk ->
         def lower = chunk * size
         def upper = [lower + size, n_slices].min()
 
-        return [ lower, upper - 1 ]
+        return [lower, upper - 1]
     }
 }

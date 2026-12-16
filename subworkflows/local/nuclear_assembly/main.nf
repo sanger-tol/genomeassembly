@@ -17,7 +17,6 @@ workflow NUCLEAR_ASSEMBLY {
     val_fastx_reads_per_chunk
     val_polishing_container_provided
     val_sequences_per_polishing_chunk
-    val_hic_aligner
     val_hic_mapping_cram_chunk_size
     val_scaffolding_cool_bin_size
     val_busco_lineage_directory
@@ -89,7 +88,6 @@ workflow NUCLEAR_ASSEMBLY {
     SCAFFOLDING(
         ch_stages.filter { stage -> stage.stage in ["scaffolding_yahs", "scaffolding_ragtag_yahs"] },
         ch_assemblies,
-        val_hic_aligner,
         val_hic_mapping_cram_chunk_size,
         val_scaffolding_cool_bin_size,
         val_build_pretext_map,
