@@ -164,7 +164,7 @@
                     "syncon": "1.0"
                 },
                 "Workflow": {
-                    "sanger-tol/genomeassembly": "v1.2.1"
+                    "sanger-tol/genomeassembly": "v1.3.0dev"
                 },
                 "YAHS": {
                     "yahs": "1.2.2"
