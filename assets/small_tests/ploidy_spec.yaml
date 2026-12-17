@@ -10,6 +10,7 @@
   find_plastid: false
   hifiasm_bin_arguments: -f0
   hifiasm_arguments: --n-hap 4
+  hic_aligner: minimap2
   busco_lineage: eukaryota_odb12
 - id: icAdaBipu1.pri.tetraploid.nopurge
   assembly_type: nuclear

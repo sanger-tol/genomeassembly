@@ -12,27 +12,27 @@
                     "samtools": "1.23.1"
                 },
                 "BGZIP_HIFIASM": {
-                    "htslib": 1.24,
+                    "htslib": "1.24",
                     "xz": "5.8.3"
                 },
                 "BGZIP_PURGED": {
-                    "htslib": 1.24,
+                    "htslib": "1.24",
                     "xz": "5.8.3"
                 },
                 "BGZIP_SCAFFOLDED": {
-                    "htslib": 1.24,
+                    "htslib": "1.24",
                     "xz": "5.8.3"
                 },
                 "BUSCO_BUSCO": {
                     "busco": "6.1.0"
                 },
                 "BWAMEM2_INDEX": {
-                    "bwamem2": "2.2.1"
+                    "bwamem2": "2.3"
                 },
                 "CONCATENATE_HAPLOTYPES": {
-                    "coreutils": 9.4,
+                    "coreutils": "9.4",
                     "find": "4.6.0",
-                    "pigz": 2.8
+                    "pigz": "2.8"
                 },
                 "COOLER_CLOAD": {
                     "cooler": "0.10.4"
@@ -47,11 +47,17 @@
                 "CRAMALIGN_GENCRAMCHUNKS": {
                     "cramchunks": "1.1.0"
                 },
+                "CRAMALIGN_MINIMAP2ALIGNHIC": {
+                    "filter_five_end.pl": "1.0",
+                    "gawk": "5.3.1",
+                    "minimap2": "2.30-r1287",
+                    "samtools": "1.22.1"
+                },
                 "FASTK_FASTK": {
-                    "fastk": 1.2
+                    "fastk": "1.2"
                 },
                 "FASTK_HISTEX": {
-                    "fastk": 1.2
+                    "fastk": "1.2"
                 },
                 "FASTXALIGN_MINIMAP2ALIGN": {
                     "minimap2": "2.30-r1287",
@@ -62,7 +68,7 @@
                     "slice_fasta.py": "1.0.0"
                 },
                 "GENOMESCOPE2": {
-                    "genomescope2": 2.0
+                    "genomescope2": "2.0"
                 },
                 "GFASTATS": {
                     "gfastats": "1.3.11"
@@ -77,8 +83,8 @@
                 },
                 "MERQURYFK_MERQURYFK": {
                     "R": "4.3.3",
-                    "fastk": 1.2,
-                    "merquryfk": 1.2
+                    "fastk": "1.2",
+                    "merquryfk": "1.2"
                 },
                 "MINIMAP2_ALIGN_ASSEMBLY": {
                     "minimap2": "2.30-r1287"
@@ -88,7 +94,7 @@
                 },
                 "PRETEXTMAP": {
                     "PretextMap": "1.1.0",
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "PRETEXTSNAPSHOT": {
                     "PretextSnapshot": "0.2.0"
@@ -112,31 +118,31 @@
                     "purge_dups": "1.2.6"
                 },
                 "SAMTOOLS_FAIDX": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_FAIDX_CONTIGS": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_FAIDX_SCAFFOLDS": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_FLAGSTAT": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_IDXSTATS": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_INDEX": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_MERGEDUP": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_SPLITHEADER": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "SAMTOOLS_STATS": {
-                    "samtools": 1.25
+                    "samtools": "1.25"
                 },
                 "Workflow": {
                     "sanger-tol/genomeassembly": "v1.3.0dev"
@@ -147,7 +153,7 @@
                 "YAHS_MAKEPAIRSFILE": {
                     "gawk": "5.3.1",
                     "juicer_pre": "1.2.2",
-                    "sort": 9.5
+                    "sort": "9.5"
                 }
             },
             [
@@ -940,6 +946,7 @@
                 "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1.bin",
                 "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1.log",
                 "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1_inital_break_01.agp",
+                "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1_inital_break_02.agp",
                 "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1_r01_break.agp",
                 "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1_r02_break.agp",
                 "icAdaBipu1.pri.tetraploid.purge/scaffolding/yahs/asm_hap1_scaffolds_final.agp",
@@ -1125,37 +1132,38 @@
                 "asm.dups.bed.gz:md5,df3a1d3702fc9c872cc2556b3bda1898",
                 "asm.self_aln.paf:md5,f88bab85568960170606e425319a0c4b",
                 "asm.self_aln.split.fasta.gz:md5,055be6c4bf78ffde46608c19e606fc22",
-                "asm_hap1_scaffolds_final.fa.assembly_summary:md5,a4e14413631ee7ade369356e60d04bc5",
-                "asm_hap1_scaffolds_final.fa.gz:md5,dd79f90a5b2e8c20a1a3eac59629a170",
-                "asm_hap1_scaffolds_final.fa.stats:md5,e986eea855e8c4c4a07157366ec81098",
-                "asm_hap2_scaffolds_final.fa.assembly_summary:md5,b6de0aaeadaf69f7e103f122d38434b1",
-                "asm_hap2_scaffolds_final.fa.gz:md5,a189bb7518b50bfb75d01775361cffc6",
-                "asm_hap2_scaffolds_final.fa.stats:md5,df8f6eaa61cbafe9532c4d20ba63b0af",
+                "asm_hap1_scaffolds_final.fa.assembly_summary:md5,b68305291f58546bca641a0a814ef3c2",
+                "asm_hap1_scaffolds_final.fa.gz:md5,6252e43a9c76a47f67c8263b48f0b75c",
+                "asm_hap1_scaffolds_final.fa.stats:md5,d6a5bf97d835554b3fb8f87a5ffb9bff",
+                "asm_hap2_scaffolds_final.fa.assembly_summary:md5,c4d70a3b3685c5d4fd3749923188900a",
+                "asm_hap2_scaffolds_final.fa.gz:md5,1fbfd13a860a591cfb03a2756cbf3db3",
+                "asm_hap2_scaffolds_final.fa.stats:md5,87df2fc8f414da435bbf5dc360a8ad00",
                 "full_table.tsv:md5,d398ef56e3f90391b9a9a8d72f889b92",
                 "missing_busco_list.tsv:md5,cd9b172c572448e1e3c75bcd0862f09e",
                 "full_table.tsv:md5,d398ef56e3f90391b9a9a8d72f889b92",
                 "missing_busco_list.tsv:md5,cd9b172c572448e1e3c75bcd0862f09e",
-                "asm_hap1.flagstat:md5,3f1d9809931b6c3a776d1ed3168c9b50",
-                "asm_hap1.idxstats:md5,73deaae7e4711acd7eadef3923a6af42",
-                "asm_hap1.stats:md5,1b6da26c91e950f13753330255062ca6",
-                "asm_hap2.flagstat:md5,e4cf4716de606df93783911cbebad65f",
-                "asm_hap2.idxstats:md5,4885d5cac187eba829072b1936759cb6",
-                "asm_hap2.stats:md5,b95fa50f93c39a3d8774f1d7d50c69d5",
-                "asm_hap1.bin:md5,ded8a4843f3362199e918353b2a2a269",
-                "asm_hap1_inital_break_01.agp:md5,96b8853423b75469d3c36f3ecad5b397",
-                "asm_hap1_r01_break.agp:md5,8284790c0e19fd86ae9da7f777af0934",
-                "asm_hap1_r02_break.agp:md5,ec22526f598a2dee7b4c3cb50b632506",
-                "asm_hap1_scaffolds_final.agp:md5,405795435d42872684ec1e0d2717e448",
-                "asm_hap2.bin:md5,f7316782acd1b4e4e1a3e0690d0d4b76",
-                "asm_hap2_inital_break_01.agp:md5,94e8aa75fd11d4ae1d7fa3f76690f546",
-                "asm_hap2_inital_break_02.agp:md5,94e8aa75fd11d4ae1d7fa3f76690f546",
-                "asm_hap2_scaffolds_final.agp:md5,a328ad3083f2ff7e947195bb0b2cac86"
+                "asm_hap1.flagstat:md5,0b15d7f7c3a915948baf23a0a3d2abd0",
+                "asm_hap1.idxstats:md5,b423961dede1259c3040aa445c2fa059",
+                "asm_hap1.stats:md5,9f5b8d64b86169cb19d0795062cf2910",
+                "asm_hap2.flagstat:md5,d6a9ffeba4a4dbd3df4be2fdf2c5699e",
+                "asm_hap2.idxstats:md5,db2832b9359e11205dfefa738328e767",
+                "asm_hap2.stats:md5,9f2f710758174caf7aadd5b74b6371b2",
+                "asm_hap1.bin:md5,267870702a33ae1dc3a2021c9f39015d",
+                "asm_hap1_inital_break_01.agp:md5,9be6de7a9fb4e7945b33d4ab28a9c114",
+                "asm_hap1_inital_break_02.agp:md5,9be6de7a9fb4e7945b33d4ab28a9c114",
+                "asm_hap1_r01_break.agp:md5,ffd593a21d066b56c6f1911fedc15c4e",
+                "asm_hap1_r02_break.agp:md5,485c596f26544e287eec8e2c17f0510f",
+                "asm_hap1_scaffolds_final.agp:md5,9b76c540eb8888d4402812bedd0686e2",
+                "asm_hap2.bin:md5,839189ab7e6da08a97988c1b96a44a0f",
+                "asm_hap2_inital_break_01.agp:md5,8c68dc1f03f5cdfb0460b6b70d008a8f",
+                "asm_hap2_inital_break_02.agp:md5,8c68dc1f03f5cdfb0460b6b70d008a8f",
+                "asm_hap2_scaffolds_final.agp:md5,5b72a149bc3adc2f602cc2403a78e748"
             ]
         ],
-        "timestamp": "2026-12-07T11:03:56.167632026",
+        "timestamp": "2026-12-16T11:55:05.834712167",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.10.7"
+            "nextflow": "26.10.8"
         }
     }
 }

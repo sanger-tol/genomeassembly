@@ -7,41 +7,24 @@ keywords:
   - align
   - bam
 components:
-  - cramalign/gencramchunks
   - cramalign/bwamem2alignhic
   - cramalign/minimap2alignhic
   - bam_samtools_merge_markdup
-  - samtools/index:
-      git_remote: https://github.com/nf-core/modules.git
-  - samtools/splitheader:
-      git_remote: https://github.com/nf-core/modules.git
+  - cram_mappingprep
   - bwamem2/index:
       git_remote: https://github.com/nf-core/modules.git
   - minimap2/index:
       git_remote: https://github.com/nf-core/modules.git
-
 input:
-  - ch_assemblies:
+  - ch_assemblies_cram_aligner:
       type: file
       description: |
-        Input channel containing assemblies to align Hi-C reads to
-        Structure: [ val(meta), path(fasta) ]
-      pattern: "*.fn?a(sta)?(.gz)?"
-  - ch_hic_cram:
-      type: file
-      description: |
-        Input channel containing Hi-C CRAM files for mapping.
-        Structure: [ val(meta), path(cram) ] or [ val(meta), [ path(cram1), path(cram2), ... ] ]
-      pattern: "*.cram"
-  - val_aligner:
-      type: string
-      description: Which aligner to use - bwamem2 or minimap2
+        Input channel - each entry should contain an assembly, a list of Hi-C CRAM files,
+        and a string containing the name of an aligner - bwamem2 or minimap2.
+        Structure: [ val(meta), path(fasta), [path(cram)], <aligner> ]
   - val_cram_chunk_size:
       type: integer
       description: Size of chunk to split CRAM files into
-  - val_mark_duplicates:
-      type: boolean
-      description: Whether to mark duplicates on the merged BAM or not
 output:
   - bam:
       type: file
@@ -55,6 +38,12 @@ output:
         Channel containing the indexes for the output BAM
         Structure: [ val(meta), path(bam) ]
       pattern: "*.{bai,csi,crai}"
+  - bam_markdup_stats:
+      type: file
+      description: |
+        Channel containing the statistics from marking duplicates
+        Structure: [ val(meta), path(bam) ]
+      pattern: "*.metrics"
 authors:
   - "@prototaxites"
 maintainers:

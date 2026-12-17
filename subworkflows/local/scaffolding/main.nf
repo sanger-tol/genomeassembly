@@ -10,7 +10,6 @@ workflow SCAFFOLDING {
     take:
     ch_scaffolding_specs // spec
     ch_assemblies // [meta, [haps]]
-    val_hic_aligner // "bwamem2" or "minimap2"
     val_hic_mapping_cram_chunk_size // int > 1
     val_cool_bin // int > 1
     val_build_pretext_map
@@ -32,22 +31,21 @@ workflow SCAFFOLDING {
             haps
                 .withIndex()
                 .collect { asm, idx ->
-                    [input_spec + [_hap: "hap${idx + 1}", _nhaps: haps.size()], asm, spec.data.hic.reads]
+                    [
+                        input_spec + [_hap: "hap${idx + 1}", _nhaps: haps.size()],
+                        asm,
+                        spec.data.hic.reads,
+                        spec.params.hic_aligner,
+                    ]
                 }
         }
         .unique()
-        .multiMap { spec, asm, hic_reads ->
-            haps: [spec, asm]
-            hic_reads: [spec, hic_reads]
-        }
 
     //
     // Subworkflow: Map Hi-C data to each assembly
     //
     CRAM_MAP_ILLUMINA_HIC(
-        ch_hic_mapping_inputs.haps,
-        ch_hic_mapping_inputs.hic_reads,
-        val_hic_aligner,
+        ch_hic_mapping_inputs,
         val_hic_mapping_cram_chunk_size,
     )
 
@@ -58,10 +56,10 @@ workflow SCAFFOLDING {
     //
     ch_post_hic_inputs = CRAM_MAP_ILLUMINA_HIC.out.bam
         .combine(CRAM_MAP_ILLUMINA_HIC.out.bam_index.filter { _meta, idx -> idx.getExtension() == "csi" }, by: 0)
-        .combine(ch_hic_mapping_inputs.haps, by: 0)
+        .combine(ch_hic_mapping_inputs, by: 0)
         .combine(ch_scaffolding_specs)
-        .filter { input_spec, _bam, _csi, _hap, scaf_spec -> input_spec.id == scaf_spec.prevID }
-        .map { input_spec, bam, csi, hap, scaf_spec ->
+        .filter { input_spec, _bam, _csi, _hap, _cram, _aligner, scaf_spec -> input_spec.id == scaf_spec.prevID }
+        .map { input_spec, bam, csi, hap, _cram, _aligner, scaf_spec ->
             [scaf_spec + input_spec.subMap(["_hap", "_nhaps"]), hap, bam, csi]
         }
 

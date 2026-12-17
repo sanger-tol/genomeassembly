@@ -353,19 +353,19 @@ def stageNuclearSpec(spec, dataList, haptabList) {
         ],
         scaffolding_yahs: [
             data: [],
-            params: ["yahs_arguments", "scaffolding_mode"],
+            params: ["yahs_arguments", "scaffolding_mode", "hic_aligner"],
             enabled: spec.scaffold && spec.scaffolding_mode == "yahs",
             depends: null,
             extraParams: null,
-            tools: ["CRAMALIGN_BWAMEM2ALIGNHIC", "CRAMALIGN_MINIMAP2ALIGNHIC", "YAHS"],
+            tools: [spec.hic_aligner == "bwamem2" ? "CRAMALIGN_BWAMEM2ALIGNHIC" : "CRAMALIGN_MINIMAP2ALIGNHIC", "YAHS"],
         ],
         scaffolding_ragtag_yahs: [
             data: [],
-            params: ["yahs_arguments", "ragtag_arguments", "ragtag_reference", "scaffolding_mode"],
+            params: ["yahs_arguments", "ragtag_arguments", "ragtag_reference", "scaffolding_mode", "hic_aligner"],
             enabled: spec.scaffold && spec.scaffolding_mode == "ragtag_yahs",
             depends: null,
             extraParams: null,
-            tools: ["CRAMALIGN_BWAMEM2ALIGNHIC", "CRAMALIGN_MINIMAP2ALIGNHIC", "YAHS", "RAGTAG_SCAFFOLD"],
+            tools: [spec.hic_aligner == "bwamem2" ? "CRAMALIGN_BWAMEM2ALIGNHIC" : "CRAMALIGN_MINIMAP2ALIGNHIC", "YAHS", "RAGTAG_SCAFFOLD"],
         ],
         mitohifi_mito: [
             data: [],

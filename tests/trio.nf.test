@@ -9,7 +9,7 @@ nextflow_pipeline {
 
         setup {
             print "\n\n\t"
-            curlAndExtract("https://tolit.cog.sanger.ac.uk/test-data/resources/busco/eukaryota_busco_odb12.tar.gz", "${launchDir}/")
+            extract("https://tolit.cog.sanger.ac.uk/test-data/resources/busco/eukaryota_busco_odb12.tar.gz", extractDir: "${launchDir}/")
         }
 
         when {

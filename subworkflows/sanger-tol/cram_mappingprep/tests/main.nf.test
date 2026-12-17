@@ -1,0 +1,55 @@
+nextflow_workflow {
+
+    name "Test Subworkflow CRAM_MAPPINGPREP"
+    script "../main.nf"
+    workflow "CRAM_MAPPINGPREP"
+
+    tag "subworkflows"
+    tag "subworkflows_sangertol"
+    tag "subworkflows/cram_mappingprep"
+    tag "cramalign/gencramchunks"
+    tag "subworkflows/../../modules/nf-core/samtools/index"
+    tag "subworkflows/../../modules/nf-core/samtools/splitheader"
+
+
+    setup {
+        nfcoreInitialise("${launchDir}/library/")
+        nfcoreInstall(
+            "${launchDir}/library/",
+            [
+                "samtools/index",
+                "samtools/splitheader"
+            ]
+        )
+        nfcoreLink("${launchDir}/library/", "${baseDir}/modules/")
+    }
+
+    test("meles meles") {
+
+        when {
+            workflow {
+                """
+                input[0] = channel.of(
+                    [
+                        [ id:'test' ],
+                        file(params.modules_testdata_base_path + 'Meles_meles/genomic_data/mMelMel3/hic-arima2/35528_2%231_subset.cram', checkIfExists: true)
+                    ]
+                )
+                input[1] = 1
+                """
+            }
+        }
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert snapshot(sanitizeOutput(workflow.out)).match() }
+            )
+        }
+
+        cleanup {
+            nfcoreUnlink("${launchDir}/library/", "${baseDir}/modules/nf-core")
+        }
+    }
+
+}
