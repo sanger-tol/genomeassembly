@@ -3,6 +3,12 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v1.3.0dev - unnamed - [TBD]
+
+### Added
+
+- [#214](https://github.com/sanger-tol/genomeassembly/pull/214) The `--hic_aligner` param has been replaced with a new entry in the assembly specification file, `hic_aligner:`. This properly allows the cosideration of the Hi-C aligner as a parameter of the genome assembly and allows comparison of scaffolding results using different aligners.
+
 ## v1.2.1 - Gembreaker (patch 1) - [2026-12-15]
 
 ### Added
