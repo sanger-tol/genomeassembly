@@ -107,12 +107,6 @@
             "description": "Options to control the mapping of Hi-C reads and scaffolding of an assembly.",
             "default": "",
             "properties": {
-                "hic_aligner": {
-                    "type": "string",
-                    "default": "bwamem2",
-                    "enum": ["bwamem2", "minimap2"],
-                    "description": "Which aligner to use to align Hi-C reads to the reference"
-                },
                 "hic_mapping_cram_chunk_size": {
                     "type": "integer",
                     "default": 10000,
