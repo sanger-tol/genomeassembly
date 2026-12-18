@@ -112,7 +112,7 @@
                     },
                     "merquryfk/hapmaker": {
                         "branch": "master",
-                        "git_sha": "6d46786420b4d7bc88eba026eb389c0c5535d120",
+                        "git_sha": "aaac2a1cf8d1aacb50266b5edd175df630f0cf9c",
                         "installed_by": ["modules"]
                     },
                     "merquryfk/merquryfk": {
