@@ -10,7 +10,9 @@ workflow BUILD_KMER_DATABASES {
 
     main:
     //
-    // Logic: separate input with FastK databases from input without
+    // Logic: separate input with FastK databases from input without.
+    //
+    // We will never build a FastK for a Hi-C dataset so these are always skipped.
     //
     ch_fastk_status = ch_data.branch { meta, reads, fastk ->
         skip_fastk: fastk || meta.platform == "illumina_hic"
@@ -48,7 +50,10 @@ workflow BUILD_KMER_DATABASES {
             return [[
                 dataset: spec.maternal_dataset,
                 platform: spec.maternal_platform,
-            ], [dataset: spec.paternal_dataset, platform: spec.paternal_platform]]
+            ], [
+                dataset: spec.paternal_dataset,
+                platform: spec.paternal_platform,
+            ]]
         }
         .unique()
         .combine(ch_data_with_fastk)
@@ -121,8 +126,13 @@ workflow BUILD_KMER_DATABASES {
     ch_out_data = ch_data_with_fastk
         .join(ch_yakdbs, remainder: true)
         .map { meta, reads_list, fastk, yakdb ->
-            def out_meta = meta + [reads: reads_list.sort { f -> f.getName() }, fk_hist: fastk[0] ?: [], fk_ktab: fastk[1] ?: [], yak: yakdb, haptab: []]
-
+            def out_meta = meta + [
+                reads: reads_list.sort { f -> f.getName() },
+                fk_hist: fastk[0] ?: [],
+                fk_ktab: fastk[1] ?: [],
+                yak: yakdb,
+                haptab: [],
+            ]
             return out_meta
         }
 
