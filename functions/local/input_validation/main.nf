@@ -58,6 +58,10 @@ def validateReadFiles(meta, reads) {
         ["illumina", /^cram$/],
     ].find { platform, _regex -> platform == meta.platform }
 
+    if (!platform_ext_map) {
+        error("Dataset validation error [${meta.id}:${meta.platform}]: Unsupported platform ${meta.platform}!")
+    }
+
     // Validate that the correct extension is present for each platform
     if (!(extensions[0] =~ platform_ext_map[1])) {
         error("Dataset validation error [${meta.id}:${meta.platform}]: File extension ${extensions[0]} does not match the expected input ${platform_ext_map[1]}.")

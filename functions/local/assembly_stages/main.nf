@@ -108,7 +108,7 @@ def stageSpec(spec, paramsConfig, dataList, haptabList) {
             dependHash = hashesByStage[depend]
             dependData = dataByStage[depend]
             dependParams = paramsByStage[depend]
-            dependTools = toolsByStage.subMap([depend])
+            dependTools = toolsByStage[depend]
         }
 
         // Extract data and params into submaps
@@ -123,6 +123,7 @@ def stageSpec(spec, paramsConfig, dataList, haptabList) {
 
         // Concatenate the data and params values to hash and generate it
         def hashContent = [
+            stageName,
             spec.assembly_type,
             spec.organelle_assembler,
             stageData.collect { type -> "${dataMap[type].id}-${dataMap[type].platform}" },
@@ -134,7 +135,7 @@ def stageSpec(spec, paramsConfig, dataList, haptabList) {
         hashesByStage[stageName] = stageHash
         dataByStage[stageName] = stageData
         paramsByStage[stageName] = stageParams
-        toolsByStage[stageName] = config.tools
+        toolsByStage[stageName] = stageTools
 
         // Set up the stage specification
         def stageSpec = [
@@ -255,6 +256,10 @@ def generateDataMap(spec, dataList, merquryHaptabs) {
                 data.paternal_dataset == spec.paternal_dataset,
                 data.paternal_platform == spec.paternal_platform,
             ].every()
+        }
+
+        if (!haptabs) {
+            error("Error processing spec [${spec.id}]: no Merqury haplotype table found for maternal [${spec.maternal_dataset}/${spec.maternal_platform}] and paternal [${spec.paternal_dataset}/${spec.paternal_platform}] datasets.")
         }
 
         outputDataMap["maternal"] = outputDataMap["maternal"] + [haptab: haptabs.mat_haptab]

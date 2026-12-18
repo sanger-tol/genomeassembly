@@ -120,7 +120,7 @@ workflow NUCLEAR_ASSEMBLY {
     ch_merqury = GENOME_STATISTICS.out.merqury
         .map { meta, files ->
             // If we have <=2 haps, MerquryFK runs only once so we need to fix the key size to 1
-            def key = groupKey(meta - meta.subMap("_hap"), meta._n_haps > 2 ? meta._n_haps : 1)
+            def key = groupKey(meta - meta.subMap(["_hap"]), meta._n_haps > 2 ? meta._n_haps : 1)
             return [key, files]
         }
         .groupTuple(by: 0)

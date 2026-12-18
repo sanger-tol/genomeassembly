@@ -39,7 +39,7 @@ workflow PREPARE_INPUTS {
 
     ch_coverage = GENOMESCOPE2.out.json_report.map { meta, json ->
         def output = new groovy.json.JsonSlurper().parse(json)
-        return [meta, Math.round(output.kcov) ?: null]
+        return [meta, output.kcov ? Math.round(output.kcov) : null]
     }
 
     ch_genomescope2_outputs = GENOMESCOPE2.out.linear_plot_png

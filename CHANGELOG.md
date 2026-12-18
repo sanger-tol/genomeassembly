@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - [#216](https://github.com/sanger-tol/genomeassembly/pull/216) FastK, Hapmaker and Yak all now correctly receive the nominated resources in the pipeline configuration.
+- [#216](https://github.com/sanger-tol/genomeassembly/pull/216) Fixed an issue where Yak would run on duplicate inputs if it was required for multiple assemblies in the same run.
 
 ## v1.2.1 - Gembreaker (patch 1) - [2026-12-15]
 

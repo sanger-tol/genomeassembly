@@ -140,7 +140,7 @@ workflow PIPELINE_INITIALISATION {
 
             // Validate trio assembly inputs
             if (spec.trio_assembly && (spec.maternal_dataset == spec.paternal_dataset)) {
-                error("Assembly specification error [${spec.id}]: maternal and paternal Illumina datasets are the same")
+                error("Assembly specification error [${spec.id}]: maternal and paternal datasets are the same")
             }
 
             // Validate phased assembly inputs

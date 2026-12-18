@@ -4,23 +4,20 @@ include { YAK_COUNT          } from "../../../modules/sanger-tol/yak/count"
 
 workflow BUILD_KMER_DATABASES {
     take:
-    ch_specs        // spec
-    ch_data         // [meta, [reads], [fk_hist, [fk_ktabs]] ]
-    val_kmer_size   // integer: kmer size
+    ch_specs // spec
+    ch_data // [meta, [reads], [fk_hist, [fk_ktabs]] ]
+    val_kmer_size // integer: kmer size
 
     main:
     //
     // Logic: separate input with FastK databases from input without
     //
-    ch_fastk_status = ch_data
-        .branch { meta, reads, fastk ->
-            // We will never build a FastK for a Hi-C dataset, but other data types
-            // may be used as trio inputs so we have to allow them
-            skip_fastk: fastk || meta.platform == "illumina_hic"
-                return [meta, reads, fastk ?: [[],[]]]
-            build_fastk: true
-                return [meta, reads]
-        }
+    ch_fastk_status = ch_data.branch { meta, reads, fastk ->
+        skip_fastk: fastk || meta.platform == "illumina_hic"
+        return [meta, reads, fastk ?: [[], []]]
+        build_fastk: true
+        return [meta, reads]
+    }
 
     //
     // Module: Generate FastK databases for all read sets without one
@@ -35,7 +32,7 @@ workflow BUILD_KMER_DATABASES {
         .combine(FASTK_FASTK.out.ktab, by: 0)
         .map { meta, reads, hist, ktab ->
             def meta_new = meta + [kmer_size: val_kmer_size]
-            [ meta_new, reads, [hist, ktab] ]
+            [meta_new, reads, [hist, ktab]]
         }
         .mix(ch_fastk_status.skip_fastk)
 
@@ -45,20 +42,15 @@ workflow BUILD_KMER_DATABASES {
     //
     ch_data_for_yak = ch_specs
         .filter { spec ->
-            ["maternal_dataset", "maternal_platform", "paternal_dataset", "paternal_platform"]
-            .every { dataset -> spec[dataset] }
+            ["maternal_dataset", "maternal_platform", "paternal_dataset", "paternal_platform"].every { dataset -> spec[dataset] }
         }
         .flatMap { spec ->
-            return [
-                [
-                    dataset: spec.maternal_dataset,
-                    platform: spec.maternal_platform,
-                ], [
-                    dataset: spec.paternal_dataset,
-                    platform: spec.paternal_platform
-                ]
-            ]
+            return [[
+                dataset: spec.maternal_dataset,
+                platform: spec.maternal_platform,
+            ], [dataset: spec.paternal_dataset, platform: spec.paternal_platform]]
         }
+        .unique()
         .combine(ch_data_with_fastk)
         .filter { platform_key, data_meta, _reads, _fastk ->
             data_meta.id == platform_key.dataset && data_meta.platform == platform_key.platform
@@ -71,12 +63,10 @@ workflow BUILD_KMER_DATABASES {
     //
     YAK_COUNT(ch_data_for_yak)
 
-    ch_yakdbs = YAK_COUNT.out.yak
-        .map { meta, yak ->
-            def meta_new = meta + [kmer_size: val_kmer_size]
-
-            return[ meta_new, yak ]
-        }
+    ch_yakdbs = YAK_COUNT.out.yak.map { meta, yak ->
+        def meta_new = meta + [kmer_size: val_kmer_size]
+        return [meta_new, yak]
+    }
 
     //
     // Module: Generate trio fastk databases for maternal and paternal read sets
@@ -84,20 +74,13 @@ workflow BUILD_KMER_DATABASES {
     //
     ch_hapmaker_inputs = ch_specs
         .filter { spec ->
-            ["maternal_dataset", "maternal_platform", "paternal_dataset", "paternal_platform"]
-            .every { dataset -> spec[dataset] }
+            ["maternal_dataset", "maternal_platform", "paternal_dataset", "paternal_platform"].every { dataset -> spec[dataset] }
         }
-        // This combines all the datasets into a list of datasets that we can map through
         .combine(ch_data_with_fastk.map { meta, _reads, fastk -> [meta + [ktab: fastk.get(1)]] }.collect().map { data -> [data] })
         .map { spec, datasets ->
-            def out_meta = spec.subMap([
-                "long_read_dataset",
-                "long_read_platform",
-                "maternal_dataset",
-                "maternal_platform",
-                "paternal_dataset",
-                "paternal_platform"
-            ])
+            def out_meta = spec.subMap(
+                ["long_read_dataset", "long_read_platform", "maternal_dataset", "maternal_platform", "paternal_dataset", "paternal_platform"]
+            )
 
             // Extract the required FastK ktabs
             def mat = datasets.find { dataset ->
@@ -122,7 +105,7 @@ workflow BUILD_KMER_DATABASES {
     MERQURYFK_HAPMAKER(
         ch_hapmaker_inputs.mat,
         ch_hapmaker_inputs.pat,
-        ch_hapmaker_inputs.child
+        ch_hapmaker_inputs.child,
     )
 
     ch_merqury_haptabs = MERQURYFK_HAPMAKER.out.mat_hap_ktab
@@ -138,18 +121,12 @@ workflow BUILD_KMER_DATABASES {
     ch_out_data = ch_data_with_fastk
         .join(ch_yakdbs, remainder: true)
         .map { meta, reads_list, fastk, yakdb ->
-            def out_meta = meta + [
-                reads: reads_list.sort { f -> f.getName() },
-                fk_hist: fastk[0] ?: [],
-                fk_ktab: fastk[1] ?: [],
-                yak: yakdb,
-                haptab: []
-            ]
+            def out_meta = meta + [reads: reads_list.sort { f -> f.getName() }, fk_hist: fastk[0] ?: [], fk_ktab: fastk[1] ?: [], yak: yakdb, haptab: []]
 
             return out_meta
         }
 
     emit:
-    data = ch_out_data
+    data                 = ch_out_data
     merqury_trio_haptabs = ch_merqury_haptabs
 }

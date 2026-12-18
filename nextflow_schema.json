@@ -97,7 +97,7 @@
                 "polishing_n_chunks_bed": {
                     "type": "integer",
                     "default": 100,
-                    "description": "Number of chunks to split assembly into for polishing."
+                    "description": "Number of sequences per chunk to split assembly into for polishing."
                 }
             }
         },
